@@ -30,7 +30,7 @@ public class FindDuplicates {
         return returnList;
     }
 
-//Hey there
+//Hey there do better
      public static HashSet check(List<Integer> myList) {
          HashSet<Integer> sh = new HashSet<>(myList);
          return sh;
