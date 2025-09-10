@@ -13,7 +13,20 @@ def find_duplicates_nested_loop(l: list) -> list:
 # In Python, if __name__ == "__main__" is a conditional check that determines whether 
 # a Python file is being run as the main program or imported as a module into another 
 # script.
+def find_dupes_hash(my_list: list) -> list:
+    sh = set()
+    return_list = set()
+    for i in range(len(my_list)):
+        if my_list[i] in sh and my_list[i] not in return_list:
+            return_list.add(my_list[i])
+        else:
+            sh.add(my_list[i])
 
+            
+        
+
+    return return_list
+    
 
 
 
@@ -27,3 +40,7 @@ if __name__ == "__main__":
     print("Sample 2:", find_duplicates_nested_loop(sample2))
     print("Sample 3:", find_duplicates_nested_loop(sample3))
     print("Sample 4:", find_duplicates_nested_loop(sample4))
+    print("Sample 1:", find_dupes_hash(sample1))
+    print("Sample 2:", find_dupes_hash(sample2))
+    print("Sample 3:", find_dupes_hash(sample3))
+    print("Sample 4:", find_dupes_hash(sample4))

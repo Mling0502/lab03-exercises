@@ -17,10 +17,11 @@ public class FindDuplicates {
             for (int j = i + 1; j < l.size(); j++) {
                 if (i != j) {
                     if (Objects.equals(l.get(i), l.get(j))) {
-                        if (!returnList.contains( l.get(i))){
-                        returnList.add(k, l.get(i));
-                        k++;
-                    }   }
+                        if (!returnList.contains(l.get(i))) {
+                            returnList.add(k, l.get(i));
+                            k++;
+                        }
+                    }
                 }
 
             }
@@ -30,12 +31,18 @@ public class FindDuplicates {
         return returnList;
     }
 
-//Hey there do better
-     public static HashSet check(List<Integer> myList) {
-         HashSet<Integer> sh = new HashSet<>(myList);
-         return sh;
-     }
 
+    public static List<Integer> check(List<Integer> myList) {
+        HashSet<Integer> sh = new HashSet<>();
+        List<Integer> dups = new ArrayList<>();
+        for (int i = 0; i < myList.size(); i++) {
+            if (!sh.add(myList.get(i)) && !dups.contains(myList.get(i))) {
+                dups.add(myList.get(i));
+            }
+        }
+
+        return dups;
+    }
 
     public static void main(String[] args) {
         // some test strings:
@@ -47,6 +54,10 @@ public class FindDuplicates {
         System.out.println("Sample 2: " + findDuplicatesNestedLoops(sample2));
         System.out.println("Sample 3: " + findDuplicatesNestedLoops(sample3));
         System.out.println("Sample 4: " + findDuplicatesNestedLoops(sample4));
+        System.out.println("Sample 1: " + check(sample1));
+        System.out.println("Sample 2: " + check(sample2));
+        System.out.println("Sample 3: " + check(sample3));
+        System.out.println("Sample 4: " + check(sample4));
     }
 
 }
